@@ -1,0 +1,8 @@
+package com.sample.Services;
+
+import com.sample.Models.User;
+
+public interface UsersService {
+	User Create(User user);
+	
+}

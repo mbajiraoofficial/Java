@@ -1,0 +1,44 @@
+<%@page import="java.util.List"%>
+<%@page import="com.sample.Models.User"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+    
+    
+    <%
+    	String sessionUserName=(String)session.getAttribute("userid");
+        if(sessionUserName==null)
+        {
+        	response.sendRedirect("login");
+        	return;
+        }
+    %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<div style="text-align: right">
+		Welcome, <%=sessionUserName %> |
+		<a href="logout">Logout</a>
+	</div>
+	<hr/>
+
+   <h1>----Users Data----</h1>
+   <table border="1">
+   		<thead>
+   			<tr>
+   				<th>Id</th>
+   				<th>Name</th>
+   				<th>E-Mail</th>
+   			</tr>
+   		</thead>
+   		<tbody>
+   			<%
+   				for(User user:(List<User>)request.getAttribute("users"))
+   			%>
+   		</tbody>
+   </table>
+</body>
+</html>

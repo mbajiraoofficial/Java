@@ -1,0 +1,9 @@
+package com.sample.testMVCAPP.Repos;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.sample.testMVCAPP.Models.Product;
+
+public interface ProductsRepo extends JpaRepository<Product, Integer> {
+
+}

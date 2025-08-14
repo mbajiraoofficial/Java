@@ -1,0 +1,11 @@
+package com.sample.MVCDemo.Models;
+
+import lombok.*;
+
+@Getter
+
+public class Product {
+	private int id;
+	private String name;
+	private double price;
+}

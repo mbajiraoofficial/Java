@@ -1,0 +1,14 @@
+package com.sample;
+
+import org.springframework.context.annotation.*;
+
+@Configuration
+@ComponentScan("com.sample")
+public class AppConfig {
+
+	@Bean
+	public IBank getICICIObj()
+	{
+		return new ICICI("ICICI Pvt. Ltd");
+	}
+}

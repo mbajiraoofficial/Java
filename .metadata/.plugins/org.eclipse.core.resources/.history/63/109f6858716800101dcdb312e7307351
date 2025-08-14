@@ -1,0 +1,10 @@
+package com.sample.testMVCAPP.controller;
+
+import org.springframework.stereotype.Controller;
+
+@Controller("/products")
+public class ProductsController {
+	
+	
+
+}

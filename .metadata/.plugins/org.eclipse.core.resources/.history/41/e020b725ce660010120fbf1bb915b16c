@@ -1,0 +1,39 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+
+<h2>User List</h2>
+
+    <!-- Display logged-in user info -->
+    <%
+        Cookie[] cookies = request.getCookies();
+        String fullName = "Guest"; // Default name
+        String email = "Not Available"; // Default email
+
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("fullName".equals(cookie.getName())) {
+                    fullName = cookie.getValue();
+                } else if ("email".equals(cookie.getName())) {
+                    email = cookie.getValue();
+                }
+            }
+        }
+    %>
+    <div>
+        <p>Welcome, <%= fullName %> (<%= email %>)</p>
+    </div>
+
+    <!-- Logout Button -->
+    <a href="logout">Logout</a><br><br>
+
+
+</body>
+</html>

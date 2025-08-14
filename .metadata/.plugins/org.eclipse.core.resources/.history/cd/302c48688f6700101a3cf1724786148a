@@ -1,0 +1,8 @@
+package com.sample;
+
+public class CITI {
+	public double getROI()
+	{
+		return 6.8;
+	}
+}

@@ -1,0 +1,22 @@
+package com.sample.testMVCAPP.config;
+
+import org.springframework.context.annotation.*;
+import org.springframework.data.jpa.repository.config.*;
+import org.springframework.transaction.annotation.*;
+
+@Configuration
+@EnableTransactionManagement
+@ComponentScan(basePackages = "com.sample")
+@EnableJpaRepositories(basePackages = "com.sample.testMVCAPP.Repos")
+public class AppConfig {
+
+	@Bean
+    public DataSource dataSource() {
+        HikariDataSource ds = new HikariDataSource();
+        ds.setJdbcUrl("jdbc:mysql://localhost:3306/spring_crud_db?useSSL=false");
+        ds.setUsername("root");  // your DB username
+        ds.setPassword("password"); // your DB password
+        ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
+        return ds;
+    }
+}

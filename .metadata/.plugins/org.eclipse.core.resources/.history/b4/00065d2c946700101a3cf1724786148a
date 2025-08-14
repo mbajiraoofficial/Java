@@ -1,0 +1,13 @@
+package com.sample;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class ICICI implements IBank {
+
+	@Override
+	public double getROI() {
+		return 7.6;
+	}
+
+}

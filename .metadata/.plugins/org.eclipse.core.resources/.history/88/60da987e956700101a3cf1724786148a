@@ -1,0 +1,8 @@
+package com.sample;
+
+public class HDFC implements IBank{
+	public double getROI()
+	{
+		return 7.2;
+	}
+}

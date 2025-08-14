@@ -1,0 +1,5 @@
+package com.sample.testMVCAPP.Services;
+
+public interface ProductService {
+
+}

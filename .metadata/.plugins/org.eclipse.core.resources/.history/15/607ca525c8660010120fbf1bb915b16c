@@ -1,0 +1,45 @@
+package com.sample.Controllers;
+
+import java.io.*;
+
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/login")
+public class LoginController extends HttpServlet{
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+        // Get the login credentials from the form
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+      
+        if ("admin".equals(username) && "admin".equals(password)) {
+        	
+        }
+            HttpSession session = request.getSession();
+            session.setAttribute("loggedIn", true);
+
+            
+            Cookie fullNameCookie = new Cookie("fullName", "Admin User");
+            Cookie emailCookie = new Cookie("email", "admin@example.com");
+
+            // Set cookie expiry (e.g., 1 hour)
+            fullNameCookie.setMaxAge(60 * 60); // 1 hour
+            emailCookie.setMaxAge(60 * 60); // 1 hour
+
+            // Add cookies to the response
+            response.addCookie(fullNameCookie);
+            response.addCookie(emailCookie);
+
+            // Redirect to the user list page (protected page)
+            response.sendRedirect("userList");
+        } else {
+            // If login fails, forward to login page with error message
+            request.setAttribute("errorMessage", "Invalid credentials. Please try again.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+        }
+}

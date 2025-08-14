@@ -1,0 +1,41 @@
+package com.sample.Controllers;
+
+import java.io.IOException;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+@WebServlet("/users")
+public class UsersController extends HttpServlet  {
+
+	
+	 private static List<User> users = new ArrayList<>();
+	    private static int userIdCounter = 1;
+
+	    static {
+	        // Adding some static data to start with
+	        users.add(new User(userIdCounter++, "Alice", "alice@example.com"));
+	        users.add(new User(userIdCounter++, "Bob", "bob@example.com"));
+	        users.add(new User(userIdCounter++, "Charlie", "charlie@example.com"));
+	    }
+	
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+		
+        HttpSession session = request.getSession();
+        Boolean loggedIn = (Boolean) session.getAttribute("loggedIn");
+        if (loggedIn == null || !loggedIn) {
+            response.sendRedirect("login");
+            return;
+        }
+		
+		RequestDispatcher dispatcher = request.getRequestDispatcher("/dashboard.jsp");
+        dispatcher.forward(request, response);
+	}
+}

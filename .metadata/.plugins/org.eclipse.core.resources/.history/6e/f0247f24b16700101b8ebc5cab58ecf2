@@ -1,0 +1,27 @@
+package com.sample.Main;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.sample.Config.AppConfig;
+import com.sample.DAO.UsersDAO;
+import com.sample.Models.User;
+
+public class Demo {
+
+	public static void main(String[] args) {
+		@Autowired
+		UsersDAO dao;
+		
+		ApplicationContext context=
+				new AnnotationConfigApplicationContext(AppConfig.class);
+		UsersDAO dao=context.getBean(UsersDAO.class);
+//		List<User> users=dao.getAll();
+//		System.out.println("Records:"+users.size());
+		System.out.println(dao.Save(new User(0, "Ram", "Pune", "9000777999")));
+	}
+
+}

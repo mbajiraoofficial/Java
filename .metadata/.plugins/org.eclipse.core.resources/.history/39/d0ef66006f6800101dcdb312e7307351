@@ -1,0 +1,11 @@
+package com.sample.testMVCAPP.Models;
+
+import javax.persistence.Table;
+
+import jakarta.persistence.Entity;
+
+@Entity
+@Table(name = "Products")
+public class Product {
+
+}

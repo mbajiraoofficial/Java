@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename package &apos;com.sample.MVCDemo.Modelsa&apos; to &apos;com.sample.MVCDemo.Models&apos;&#x0D;&#x0A;- Original project: &apos;MVCDemo&apos;&#x0D;&#x0A;- Original element: &apos;MVCDemo/src/main/java/com.sample.MVCDemo.Modelsa&apos;&#x0D;&#x0A;- Renamed element: &apos;MVCDemo/src/main/java/com.sample.MVCDemo.Models&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename package &apos;com.sample.MVCDemo.Modelsa&apos;" flags="589830" hierarchical="false" id="org.eclipse.jdt.ui.rename.package" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.sample.MVCDemo.Modelsa" name="com.sample.MVCDemo.Models" qualified="false" references="true" stamp="1753424561361" textual="false" version="1.0"/>
+</session>

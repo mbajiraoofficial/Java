@@ -1,0 +1,11 @@
+package com.sample;
+
+public class ICICI implements IBank {
+
+	@Override
+	public double getROI() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+}

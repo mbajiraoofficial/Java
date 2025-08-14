@@ -1,0 +1,56 @@
+package com.sample.Controllers;
+
+import java.io.IOException;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/login")
+public class LoginController extends HttpServlet{
+	
+	@Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Logic for handling GET request
+        // For example: Check if user is already logged in, etc.
+        
+        // Forward the request to the login.jsp page
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/login.jsp");
+        dispatcher.forward(request, response);
+    }
+
+
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        
+
+        String username = request.getParameter("username");
+        String password = request.getParameter("password");
+
+
+        if ("admin".equals(username) && "admin".equals(password)) {
+            HttpSession session = request.getSession();
+            session.setAttribute("loggedIn", true);
+
+
+            Cookie fullNameCookie = new Cookie("fullName", "Admin User");
+            Cookie emailCookie = new Cookie("email", "admin@example.com");
+
+
+            fullNameCookie.setMaxAge(60 * 60); // 1 hour
+            emailCookie.setMaxAge(60 * 60); // 1 hour
+
+
+            response.addCookie(fullNameCookie);
+            response.addCookie(emailCookie);
+
+
+            response.sendRedirect("userList");
+        } else {
+
+            request.setAttribute("errorMessage", "Invalid credentials. Please try again.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+        }
+	}
+}

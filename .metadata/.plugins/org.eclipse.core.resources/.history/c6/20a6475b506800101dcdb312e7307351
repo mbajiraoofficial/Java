@@ -1,0 +1,44 @@
+package com.sample.Services;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.sample.Models.User;
+import com.sample.Repos.UsersRepo;
+
+public class UsersServiceImpl implements UsersService {
+	
+	@Autowired
+	UsersRepo repo;
+
+	@Override
+	public User Create(User user) {
+		return repo.save(user);
+	}
+
+	@Override
+	public Optional<User> GetById(int id) {
+		// TODO Auto-generated method stub
+		return Optional.empty();
+	}
+
+	@Override
+	public Iterable<User> GetAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public User Update(User user) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void Delete(int id) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

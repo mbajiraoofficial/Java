@@ -1,0 +1,16 @@
+package com.sample.testMVCAPP.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+
+import com.sample.testMVCAPP.Services.ProductService;
+
+@Controller("/products")
+public class ProductsController {
+	
+	@Autowired
+	ProductService serv;
+	
+	
+
+}

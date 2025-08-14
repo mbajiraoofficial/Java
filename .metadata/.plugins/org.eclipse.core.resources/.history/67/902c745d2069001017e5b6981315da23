@@ -1,0 +1,10 @@
+package com.sample.MVCDemo.controller;
+
+import org.springframework.stereotype.*;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/products")
+public class ProductsController {
+
+}

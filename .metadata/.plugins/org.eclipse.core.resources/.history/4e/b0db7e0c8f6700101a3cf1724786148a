@@ -1,0 +1,12 @@
+package com.sample;
+
+public class Demo {
+
+	public static void main(String[] args) {
+		
+		CITI citi=new CITI();
+		System.out.println(citi.getROI());
+
+	}
+
+}

@@ -1,0 +1,19 @@
+package com.sample.Controllers;
+
+import java.io.IOException;
+
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/login")
+public class LoginController extends HttpServlet{
+	
+	@Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        // Forward the request to hello.jsp
+        RequestDispatcher dispatcher = request.getRequestDispatcher("/hello.jsp");
+        dispatcher.forward(request, response);
+    }
+}

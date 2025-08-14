@@ -1,0 +1,8 @@
+package com.sample.Controllers;
+
+import javax.servlet.annotation.WebServlet;
+
+@WebServlet("/edit")
+public class EditController {
+
+}

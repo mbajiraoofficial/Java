@@ -1,0 +1,18 @@
+package com.sample.Controllers;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+
+@WebServlet("/delete")
+public class DeleteController extends HttpServlet {
+
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        int userId = Integer.parseInt(request.getParameter("id"));
+        users.removeIf(user -> user.getId() == userId);
+
+        // Redirect to user list after deletion
+        response.sendRedirect("userList");
+    }
+}

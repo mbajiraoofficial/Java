@@ -1,0 +1,48 @@
+package com.sample.DAO;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.*;
+
+import com.sample.Models.User;
+
+@Repository
+public class UsersDAOImpl implements UsersDAO {
+	
+	@Autowired
+	JdbcTemplate jdbc;
+
+	@Override
+	public int Save(User user) {
+		String query="INSERT INTO users (name,city,mobile) values (?,?,?)";
+		return jdbc.update(query,user.getName(),user.getCity(),user.getMobile());			
+	}
+
+	@Override
+	public int Update(User user) {
+		String query="update users set name=?,city=?,mobile=? where id=?";
+		return jdbc.update(query,user.getName(),user.getCity(),user.getMobile(),user.getId())
+
+	}
+
+	@Override
+	public int Delete(int id) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public User getById(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<User> getAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

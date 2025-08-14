@@ -1,0 +1,9 @@
+package com.sample.Controllers;
+
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/login")
+public class LoginController extends HttpServlet{
+
+}

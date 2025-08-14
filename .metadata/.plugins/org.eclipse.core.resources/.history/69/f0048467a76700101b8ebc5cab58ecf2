@@ -1,0 +1,44 @@
+package com.sample.DAO;
+
+import java.util.List;
+
+import org.springframework.stereotype.*;
+
+import com.sample.Models.User;
+
+@Repository
+public class UsersDAOImpl implements UsersDAO {
+	
+	
+
+	@Override
+	public int Save(User user) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int Update(User user) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public int Delete(int id) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public User getById(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<User> getAll() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+}

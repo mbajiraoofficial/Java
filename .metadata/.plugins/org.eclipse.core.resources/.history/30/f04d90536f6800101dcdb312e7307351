@@ -1,0 +1,5 @@
+package com.sample.testMVCAPP.config;
+
+public class AppConfig {
+
+}

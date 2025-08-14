@@ -1,0 +1,5 @@
+package com.sample.DAO;
+
+public interface UsersDAO {
+
+}

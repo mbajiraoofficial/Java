@@ -1,0 +1,27 @@
+package com.sample.Controllers;
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class LogoutController extends HttpServlet {
+	
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        // Invalidate the session to log out the user
+        HttpSession session = request.getSession();
+        session.invalidate();
+
+        // Remove cookies by setting their max age to 0
+        Cookie fullNameCookie = new Cookie("fullName", "");
+        Cookie emailCookie = new Cookie("email", "");
+        fullNameCookie.setMaxAge(0);
+        emailCookie.setMaxAge(0);
+        response.addCookie(fullNameCookie);
+        response.addCookie(emailCookie);
+
+        // Redirect to login page
+        response.sendRedirect("login.jsp");
+    }
+
+}

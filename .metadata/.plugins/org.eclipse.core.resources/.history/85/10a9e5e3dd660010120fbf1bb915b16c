@@ -1,0 +1,11 @@
+package com.sample.Controllers;
+
+import javax.servlet.http.*;
+
+public class LoginController extends HttpServlet {
+	
+	protected void doGet(HttpServletRequest request,HttpServletResponse response)
+	{
+		
+	}
+}

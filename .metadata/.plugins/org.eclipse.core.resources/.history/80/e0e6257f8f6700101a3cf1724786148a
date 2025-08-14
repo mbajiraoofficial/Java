@@ -1,0 +1,15 @@
+package com.sample;
+
+public class Demo {
+
+	public static void main(String[] args) {
+		
+		CITI citi=new CITI();
+		System.out.println(citi.getROI());
+		
+		HDFC hdfc=new HDFC();
+		System.out.println(hdfc.getROI());
+
+	}
+
+}
